@@ -1,10 +1,129 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Dayfolio 2027</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dayfolio 2027 | License Activation</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 30px 16px;
+      color: #222;
+    }
+    .card {
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 28px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #0001;
+    }
+    h1 { margin-bottom: 8px; }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin-top: 14px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      background: #222;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+    #googleButton { margin-top: 20px; }
+    #status { margin-top: 18px; overflow-wrap: anywhere; }
+    .muted { color: #777; font-size: 13px; }
+  </style>
 </head>
 <body>
-  <h1>Welcome to Dayfolio 2027</h1>
-  <p>Your personal productivity journey starts here.</p>
+  <div class="card">
+    <h1>Dayfolio 2027</h1>
+    <p>Activate your personal tracker license.</p>
+
+    <div id="googleButton"></div>
+    <p class="muted" id="loginStatus">Sign in with Google first.</p>
+
+    <input id="licenseId" placeholder="Enter your License ID">
+    <input id="workbookId" placeholder="Enter your Google Sheet ID">
+
+    <button id="activateButton" onclick="activateLicense()">
+      Activate License
+    </button>
+
+    <p class="muted">
+      Your Sheet ID is the text between /d/ and /edit
+      in your Google Sheets URL.
+    </p>
+    <p id="status"></p>
+  </div>
+
+<script>
+const GOOGLE_CLIENT_ID = "781718974857-5kbbetg5sj6iee6astb1lmpiv5n34j4q.apps.googleusercontent.com";
+const WORKER_URL = "https://dayfolio-license-api.kaifjamadar915.workers.dev";
+
+let googleCredential = null;
+
+function handleGoogleLogin(response) {
+  googleCredential = response.credential;
+  document.getElementById("loginStatus").textContent =
+    "Google account connected. Enter your license details.";
+}
+
+window.onload = function () {
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleLogin
+  });
+
+  google.accounts.id.renderButton(
+    document.getElementById("googleButton"),
+    { theme: "outline", size: "large", text: "signin_with" }
+  );
+};
+
+async function activateLicense() {
+  const status = document.getElementById("status");
+  const licenseId = document.getElementById("licenseId").value.trim();
+  const workbookId = document.getElementById("workbookId").value.trim();
+
+  if (!googleCredential) {
+    status.textContent = "Please sign in with Google first.";
+    return;
+  }
+
+  if (!licenseId || !workbookId) {
+    status.textContent = "Please enter both details.";
+    return;
+  }
+
+  status.textContent = "Checking your license...";
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "activate",
+        credential: googleCredential,
+        licenseId: licenseId,
+        workbookId: workbookId
+      })
+    });
+
+    const result = await response.json();
+
+    status.textContent = result.message ||
+      (result.success ? "License activated!" : "Activation failed.");
+
+  } catch (error) {
+    status.textContent = "Connection error. Please try again.";
+  }
+}
+</script>
 </body>
 </html>
