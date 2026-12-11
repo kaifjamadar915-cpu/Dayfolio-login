@@ -415,27 +415,40 @@ activateButton.addEventListener("click", async () => {
 
 });
 
+
 document.getElementById("copyButton")
   .addEventListener("click", async () => {
 
+    const token = tokenBox.value.trim();
+
+    if (!token) {
+      showStatus("No activation token available.", "error");
+      return;
+    }
+
     try {
+      await navigator.clipboard.writeText(token);
 
-      await navigator.clipboard.writeText(
-        tokenBox.value
-      );
-
-      showStatus(
-        "Activation token copied successfully.",
-        "success"
-      );
+      showStatus("Activation token copied!", "success");
+      return;
 
     } catch (error) {
 
+      tokenBox.focus();
       tokenBox.select();
+      tokenBox.setSelectionRange(0, token.length);
 
-      showStatus(
-        "Select and copy the token manually."
-      );
+      let copied = false;
+
+      try {
+        copied = document.execCommand("copy");
+      } catch (error) {}
+
+      if (copied) {
+        showStatus("Activation token copied!", "success");
+      } else {
+        showStatus("Press Ctrl+C to copy your selected token.");
+      }
 
     }
 
