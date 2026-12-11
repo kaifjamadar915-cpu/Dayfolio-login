@@ -1,129 +1,447 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dayfolio 2027 | License Activation</title>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      padding: 30px 16px;
-      color: #222;
-    }
-    .card {
-      max-width: 420px;
-      margin: 40px auto;
-      padding: 28px;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px #0001;
-    }
-    h1 { margin-bottom: 8px; }
-    input, button {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 13px;
-      margin-top: 14px;
-      border-radius: 8px;
-      font-size: 15px;
-    }
-    input { border: 1px solid #ccc; }
-    button {
-      background: #222;
-      color: white;
-      border: 0;
-      cursor: pointer;
-    }
-    #googleButton { margin-top: 20px; }
-    #status { margin-top: 18px; overflow-wrap: anywhere; }
-    .muted { color: #777; font-size: 13px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dayfolio | Secure Activation</title>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #09090b;
+  color: #fafafa;
+  font-family: Arial, sans-serif;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: #141416;
+  border: 1px solid #29292e;
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.brand {
+  color: #a3e635;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a1a1aa;
+  margin-top: 8px;
+}
+
+h1 {
+  font-size: 25px;
+  margin-top: 32px;
+}
+
+p {
+  color: #a1a1aa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 20px 0 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #38383f;
+  border-radius: 10px;
+  background: #09090b;
+  color: #fff;
+  font-size: 14px;
+}
+
+input:focus, textarea:focus {
+  outline: 1px solid #a3e635;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #a3e635;
+  color: #111;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#googleButton {
+  margin: 24px 0;
+}
+
+#status {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  color: #a3e635;
+}
+
+.error {
+  color: #f87171;
+}
+
+#tokenSection {
+  display: none;
+  margin-top: 24px;
+  border-top: 1px solid #333;
+  padding-top: 12px;
+}
+
+textarea {
+  resize: none;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #71717a;
+  font-size: 11px;
+}
+</style>
 </head>
+
 <body>
-  <div class="card">
-    <h1>Dayfolio 2027</h1>
-    <p>Activate your personal tracker license.</p>
 
-    <div id="googleButton"></div>
-    <p class="muted" id="loginStatus">Sign in with Google first.</p>
+<main class="card">
 
-    <input id="licenseId" placeholder="Enter your License ID">
-    <input id="workbookId" placeholder="Enter your Google Sheet ID">
+  <div class="brand">dayfolio.</div>
+  <div class="tag">PRODUCTIVITY SYSTEM / 2027</div>
 
-    <button id="activateButton" onclick="activateLicense()">
-      Activate License
-    </button>
+  <h1>Activate your license</h1>
 
-    <p class="muted">
-      Your Sheet ID is the text between /d/ and /edit
-      in your Google Sheets URL.
-    </p>
-    <p id="status"></p>
+  <p>
+    Verify your Google account and activate
+    your personal Dayfolio workspace.
+  </p>
+
+  <div id="googleButton"></div>
+
+  <div id="loginStatus" role="status">
+    Sign in with your purchase email.
   </div>
 
+  <label for="licenseId">License ID</label>
+  <input
+    id="licenseId"
+    type="text"
+    placeholder="Enter your license ID"
+    autocomplete="off"
+    spellcheck="false"
+  >
+
+  <label for="workbookId">Workbook ID</label>
+  <input
+    id="workbookId"
+    type="text"
+    placeholder="Enter your spreadsheet ID"
+    autocomplete="off"
+    spellcheck="false"
+  >
+
+  <button id="activateButton" disabled>
+    Activate Dayfolio
+  </button>
+
+  <div id="status" role="status"></div>
+
+  <section id="tokenSection">
+
+    <h2 style="font-size:18px">
+      Activation successful
+    </h2>
+
+    <p>
+      Copy your secure activation token
+      and enter it in your Dayfolio tracker
+      activation window.
+    </p>
+
+    <label for="activationToken">
+      Secure Activation Token
+    </label>
+
+    <textarea
+      id="activationToken"
+      rows="3"
+      readonly
+      spellcheck="false"
+    ></textarea>
+
+    <button id="copyButton">
+      Copy Activation Token
+    </button>
+
+    <p>
+      Keep this token private.
+      Do not share it with anyone.
+      Generating a new token invalidates
+      your previous token.
+    </p>
+
+  </section>
+
+  <div class="footer">
+    © 2027 Dayfolio. All rights reserved.
+  </div>
+
+</main>
+
 <script>
-const GOOGLE_CLIENT_ID = "781718974857-5kbbetg5sj6iee6astb1lmpiv5n34j4q.apps.googleusercontent.com";
-const WORKER_URL = "https://dayfolio-license-api.kaifjamadar915.workers.dev";
+
+const GOOGLE_CLIENT_ID =
+  "781718974857-5kbbetg5sj6iee6astb1lmpiv5n34j4q.apps.googleusercontent.com";
+
+const API_URL =
+  "https://dayfolio-license-api.kaifjamadar915.workers.dev/";
 
 let googleCredential = null;
+let busy = false;
 
-function handleGoogleLogin(response) {
+const activateButton =
+  document.getElementById("activateButton");
+
+const statusBox =
+  document.getElementById("status");
+
+const tokenSection =
+  document.getElementById("tokenSection");
+
+const tokenBox =
+  document.getElementById("activationToken");
+
+function showStatus(message, type = "") {
+  statusBox.textContent = message;
+  statusBox.className = type;
+}
+
+function handleCredentialResponse(response) {
+
   googleCredential = response.credential;
-  document.getElementById("loginStatus").textContent =
-    "Google account connected. Enter your license details.";
+
+  tokenBox.value = "";
+  tokenSection.style.display = "none";
+
+  document.getElementById("loginStatus")
+    .textContent = "Google account connected.";
+
+  document.getElementById("loginStatus")
+    .className = "success";
+
+  activateButton.disabled = busy;
+
+  showStatus("");
 }
 
 window.onload = function () {
+
+  if (!window.google?.accounts?.id) {
+    showStatus(
+      "Google sign-in could not load. Refresh the page.",
+      "error"
+    );
+    return;
+  }
+
   google.accounts.id.initialize({
     client_id: GOOGLE_CLIENT_ID,
-    callback: handleGoogleLogin
+    callback: handleCredentialResponse,
+    auto_select: false
   });
 
   google.accounts.id.renderButton(
     document.getElementById("googleButton"),
-    { theme: "outline", size: "large", text: "signin_with" }
+    {
+      theme: "outline",
+      size: "large",
+      shape: "rectangular",
+      text: "signin_with"
+    }
   );
 };
 
-async function activateLicense() {
-  const status = document.getElementById("status");
-  const licenseId = document.getElementById("licenseId").value.trim();
-  const workbookId = document.getElementById("workbookId").value.trim();
+activateButton.addEventListener("click", async () => {
+
+  if (busy) return;
+
+  const licenseId =
+    document.getElementById("licenseId")
+      .value.trim();
+
+  let workbookId =
+    document.getElementById("workbookId")
+      .value.trim();
+
+  const match = workbookId.match(
+    /\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/
+  );
+
+  if (match) workbookId = match[1];
 
   if (!googleCredential) {
-    status.textContent = "Please sign in with Google first.";
+    showStatus("Please sign in with Google.", "error");
     return;
   }
 
   if (!licenseId || !workbookId) {
-    status.textContent = "Please enter both details.";
+    showStatus(
+      "Enter your License ID and Workbook ID.",
+      "error"
+    );
     return;
   }
 
-  status.textContent = "Checking your license...";
+  if (!/^[a-zA-Z0-9_-]+$/.test(workbookId)) {
+    showStatus("Invalid Workbook ID.", "error");
+    return;
+  }
+
+  if (tokenBox.value && !window.confirm(
+    "Generate a new token? Your previous token will stop working."
+  )) return;
+
+  busy = true;
+  activateButton.disabled = true;
+  activateButton.textContent = "Verifying...";
+
+  tokenSection.style.display = "none";
+  tokenBox.value = "";
+
+  showStatus("Securely verifying your license...");
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    45000
+  );
 
   try {
-    const response = await fetch(WORKER_URL, {
+
+    const response = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({
-        action: "activate",
+        action: "issue_token",
         credential: googleCredential,
-        licenseId: licenseId,
-        workbookId: workbookId
-      })
+        licenseId,
+        workbookId
+      }),
+      signal: controller.signal,
+      cache: "no-store"
     });
 
     const result = await response.json();
 
-    status.textContent = result.message ||
-      (result.success ? "License activated!" : "Activation failed.");
+    if (
+      result.success === true &&
+      /^[a-f0-9]{64}$/.test(
+        result.activationToken || ""
+      )
+    ) {
+
+      tokenBox.value = result.activationToken;
+      tokenSection.style.display = "block";
+
+      showStatus(
+        "Your license has been activated.",
+        "success"
+      );
+
+    } else {
+
+      showStatus(
+        result.message || "Activation failed.",
+        "error"
+      );
+
+    }
 
   } catch (error) {
-    status.textContent = "Connection error. Please try again.";
+
+    showStatus(
+      "Connection failed or timed out. Please try again.",
+      "error"
+    );
+
+  } finally {
+
+    clearTimeout(timeout);
+    busy = false;
+    activateButton.disabled = !googleCredential;
+    activateButton.textContent = "Activate Dayfolio";
+
   }
-}
+
+});
+
+document.getElementById("copyButton")
+  .addEventListener("click", async () => {
+
+    try {
+
+      await navigator.clipboard.writeText(
+        tokenBox.value
+      );
+
+      showStatus(
+        "Activation token copied successfully.",
+        "success"
+      );
+
+    } catch (error) {
+
+      tokenBox.select();
+
+      showStatus(
+        "Select and copy the token manually."
+      );
+
+    }
+
+  });
+
 </script>
+
 </body>
 </html>
